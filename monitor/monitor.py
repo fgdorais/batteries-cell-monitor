@@ -1,0 +1,370 @@
+"""Batteries cell monitor.
+
+Checks that the Batteries cells listed in `cells.toml` are on a current
+toolchain and are mutually compatible, without building any of them. All data
+comes from what the cells publish: `lean-toolchain`, `lake-manifest.json`,
+their CD Pipeline runs and, when present, `cell-info/<branch>.json`.
+
+Usage: python3 monitor/monitor.py [--registry cells.toml] [--out .]
+
+Writes `status.json` and `README.md`. Set GITHUB_TOKEN for the GitHub API
+(Actions runs and commit dates); without it those checks report "unknown".
+"""
+
+import argparse
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+import tomllib
+import urllib.error
+import urllib.request
+
+DEFAULT_BRANCHES = ["main", "nightly-testing"]
+CD_WORKFLOW = "cd-pipeline.yml"
+INFO_BRANCH = "cell-info"
+RANK = {"ok": 0, "unknown": 1, "warn": 2, "fail": 3}
+
+
+# ---------------------------------------------------------------- fetching
+
+def http(url, token=None):
+    req = urllib.request.Request(url, headers={"User-Agent": "batteries-cell-monitor"})
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read().decode()
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def raw(repo, ref, path):
+    return http(f"https://raw.githubusercontent.com/{repo}/{ref}/{path}")
+
+
+def api(path, token):
+    """GitHub REST call; returns None when it can't be made or answered."""
+    try:
+        text = http(f"https://api.github.com/{path}", token)
+    except (urllib.error.URLError, OSError):
+        return None
+    return json.loads(text) if text else None
+
+
+_refs = {}
+
+
+def refs(repo):
+    """All branch heads and tags of a repo, via `git ls-remote` (no token)."""
+    if repo not in _refs:
+        out = subprocess.run(["git", "ls-remote", "--heads", "--tags",
+                              f"https://github.com/{repo}"],
+                             capture_output=True, text=True, check=True).stdout
+        table = {}
+        for line in out.splitlines():
+            sha, ref = line.split("\t")
+            if ref.endswith("^{}"):  # peeled annotated tag wins
+                table[ref[:-3]] = sha
+            else:
+                table.setdefault(ref, sha)
+        _refs[repo] = table
+    return _refs[repo]
+
+
+def head(repo, name):
+    """Resolve a branch or tag name to its commit, or None."""
+    t = refs(repo)
+    return t.get(f"refs/heads/{name}") or t.get(f"refs/tags/{name}")
+
+
+def is_branch(repo, name):
+    return f"refs/heads/{name}" in refs(repo)
+
+
+def repo_of(url):
+    url = url.removesuffix(".git").rstrip("/")
+    prefix = "https://github.com/"
+    return url[len(prefix):] if url.startswith(prefix) else None
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def parse_time(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def missing_since(repo, rev, ref, token):
+    """Date of the oldest commit on `ref` that `rev` lacks, or None if unknown."""
+    cmp = api(f"repos/{repo}/compare/{rev}...{ref}", token)
+    if not cmp or not cmp.get("commits"):
+        return None
+    return parse_time(cmp["commits"][0]["commit"]["committer"]["date"])
+
+
+# ---------------------------------------------------------------- collecting
+
+def collect_branch(repo, branch, token):
+    sha = head(repo, branch)
+    if sha is None:
+        return {"repo": repo, "branch": branch, "exists": False}
+    toolchain = (raw(repo, sha, "lean-toolchain") or "").strip() or None
+    manifest = raw(repo, sha, "lake-manifest.json")
+    packages = []
+    if manifest:
+        for p in json.loads(manifest).get("packages", []):
+            if p.get("type") == "git":
+                packages.append({k: p.get(k) for k in
+                                 ("name", "url", "rev", "inputRev", "subDir")})
+    run = None
+    runs = api(f"repos/{repo}/actions/workflows/{CD_WORKFLOW}/runs"
+               f"?branch={branch}&event=push&per_page=1", token)
+    if runs and runs.get("workflow_runs"):
+        r = runs["workflow_runs"][0]
+        run = {k: r.get(k) for k in
+               ("head_sha", "status", "conclusion", "html_url", "updated_at")}
+    info = raw(repo, INFO_BRANCH, f"{branch}.json")
+    return {"repo": repo, "branch": branch, "exists": True, "sha": sha,
+            "toolchain": toolchain, "packages": packages, "run": run,
+            "info": json.loads(info) if info else None}
+
+
+def collect(reg, token):
+    ref = reg["reference"]
+    bat, ds, ds_ref = ref["batteries"], ref["downstream"], ref["downstream_ref"]
+    expected = {
+        "main": (raw(bat, "main", "lean-toolchain") or "").strip(),
+        "nightly-testing": (raw(ds, ds_ref, "lean-toolchain") or "").strip(),
+    }
+    cells = []
+    for c in reg["cell"]:
+        for b in c.get("branches", DEFAULT_BRANCHES):
+            cells.append(collect_branch(c["repo"], b, token))
+    return {"time": now().isoformat(timespec="seconds"),
+            "expected_toolchain": expected, "cells": cells}
+
+
+# ---------------------------------------------------------------- checking
+
+def finding(level, check, msg, **extra):
+    return {"level": level, "check": check, "msg": msg, **extra}
+
+
+def check_cell(c, expected, thresholds, token, cell_repos):
+    """Per-cell checks: build status, toolchain, pins. Returns findings."""
+    out = []
+    if not c["exists"]:
+        return [finding("fail", "branch", f"no `{c['branch']}` branch")]
+
+    run = c["run"]
+    if run is None:
+        out.append(finding("unknown", "ci", "no CD Pipeline run found"))
+    elif run["head_sha"] != c["sha"]:
+        out.append(finding("warn", "ci", "head not built yet", url=run["html_url"]))
+    elif run["status"] != "completed":
+        out.append(finding("unknown", "ci", "build running", url=run["html_url"]))
+    elif run["conclusion"] != "success":
+        out.append(finding("fail", "ci", f"build {run['conclusion']}", url=run["html_url"]))
+
+    want = expected.get(c["branch"])
+    if want and c["toolchain"] != want:
+        out.append(finding(toolchain_level(c["toolchain"], want, thresholds),
+                           "toolchain", f"toolchain `{c['toolchain']}`, expected `{want}`"))
+
+    for p in c["packages"]:
+        dep = repo_of(p["url"])
+        ref = p["inputRev"]
+        if dep is None or not ref or not is_branch(dep, ref):
+            continue  # pinned to a tag or a commit on purpose
+        tip = head(dep, ref)
+        if p["rev"] == tip:
+            continue
+        since = missing_since(dep, p["rev"], ref, token)
+        kind = "cell pin" if dep in cell_repos else "pin"
+        msg = f"{p['name']} at `{p['rev'][:7]}`, `{dep}@{ref}` is `{tip[:7]}`"
+        if since is None:
+            out.append(finding("unknown", kind, msg))
+        else:
+            days = (now() - since).total_seconds() / 86400
+            level = ("fail" if days > thresholds["behind_fail_days"] else
+                     "warn" if days > thresholds["behind_warn_days"] else "ok")
+            out.append(finding(level, kind, f"{msg} (behind {days:.1f} days)"))
+
+    info = c["info"]
+    if info is not None and info.get("sha") != c["sha"]:
+        out.append(finding("warn", "cell-info", "cell-info is for an older commit"))
+    return out
+
+
+def nightly_date(toolchain):
+    try:
+        return dt.date.fromisoformat(toolchain.rsplit("nightly-", 1)[1])
+    except (AttributeError, IndexError, ValueError):
+        return None
+
+
+def toolchain_level(have, want, thresholds):
+    """Nightlies a few days old only warn; any other mismatch fails."""
+    a, b = nightly_date(have), nightly_date(want)
+    if a and b and (b - a).days <= thresholds["behind_fail_days"]:
+        return "warn"
+    return "fail"
+
+
+def key(p):
+    return (repo_of(p["url"]) or p["url"], p["subDir"] or "")
+
+
+def check_together(branch, cells):
+    """Cross-cell checks on one branch: toolchain, shared packages, clashes."""
+    out = []
+    live = [c for c in cells if c["exists"]]
+
+    tcs = {}
+    for c in live:
+        tcs.setdefault(c["toolchain"], []).append(c["repo"])
+    if len(tcs) > 1:
+        out.append(finding("warn", "toolchain", "cells disagree on toolchain",
+                           groups={str(k): v for k, v in tcs.items()}))
+
+    revs = {}
+    for c in live:
+        for p in c["packages"]:
+            revs.setdefault(key(p), {}).setdefault(p["rev"], []).append(c["repo"])
+    for (repo, sub), by in sorted(revs.items()):
+        if len(by) > 1:
+            name = repo + (f"/{sub}" if sub else "")
+            out.append(finding("warn", "shared package",
+                               f"cells pin {name} at {len(by)} different revs",
+                               groups={r[:7]: v for r, v in by.items()}))
+
+    names = {
+        "modules": lambda c: (c["info"] or {}).get("modules", []),
+        "declarations": lambda c: c.get("decls") or [],
+    }
+    for what, get in names.items():
+        owners = {}
+        for c in live:
+            for n in get(c):
+                owners.setdefault(n, []).append(c["repo"])
+        clashes = {n: v for n, v in owners.items() if len(v) > 1}
+        if clashes:
+            out.append(finding("fail", "clash",
+                               f"{len(clashes)} {what} defined by more than one cell",
+                               names=dict(sorted(clashes.items())[:50])))
+    return out
+
+
+def load_decls(c):
+    """Declaration list for a cell from its cell-info, if published."""
+    info = c["info"]
+    if not info or "declarations" not in info:
+        return None
+    text = raw(c["repo"], INFO_BRANCH, info["declarations"]["file"])
+    return text.split() if text else None
+
+
+def worst(findings):
+    return max((f["level"] for f in findings), key=RANK.get, default="ok")
+
+
+def check(data, reg, token):
+    cell_repos = {c["repo"] for c in reg["cell"]}
+    for c in data["cells"]:
+        if c["exists"]:
+            c["decls"] = load_decls(c)
+        c["findings"] = check_cell(c, data["expected_toolchain"],
+                                   reg["thresholds"], token, cell_repos)
+        c["status"] = worst(c["findings"])
+    together = {}
+    for b in sorted({c["branch"] for c in data["cells"]}):
+        fs = check_together(b, [c for c in data["cells"] if c["branch"] == b])
+        together[b] = {"status": worst(fs), "findings": fs}
+    data["together"] = together
+    for c in data["cells"]:
+        c.pop("decls", None)
+    data["status"] = worst([{"level": c["status"]} for c in data["cells"]] +
+                           [{"level": t["status"]} for t in together.values()])
+    return data
+
+
+# ---------------------------------------------------------------- reporting
+
+ICON = {"ok": "✅", "warn": "⚠️", "fail": "❌", "unknown": "❔"}
+
+
+def report(data):
+    lines = ["# Batteries cell monitor", "",
+             "Checks that the Batteries cells listed in [`cells.toml`](cells.toml) "
+             "are on a current toolchain and can be used together, without building "
+             "them: it reads each cell's `lean-toolchain`, `lake-manifest.json` and "
+             "CD Pipeline runs. On each branch, every cell should be on the expected "
+             "toolchain, be green at its head, pin every dependency at the current "
+             "head of the branch it tracks, and agree with the other cells on the "
+             "revision of every shared package.", "",
+             f"{ICON[data['status']]} Last change {data['time']}. "
+             "This file is generated by `monitor/monitor.py`; "
+             "[`status.json`](status.json) has the raw data.", ""]
+    for b, t in data["together"].items():
+        cells = [c for c in data["cells"] if c["branch"] == b]
+        lines += [f"## `{b}`", "",
+                  f"Expected toolchain: `{data['expected_toolchain'].get(b) or '?'}`. "
+                  f"Together: {ICON[t['status']]}", ""]
+        lines += ["| Cell | Status | Commit | Toolchain | CD |", "|---|---|---|---|---|"]
+        for c in cells:
+            url = f"https://github.com/{c['repo']}"
+            if not c["exists"]:
+                lines.append(f"| [{c['repo']}]({url}) | {ICON[c['status']]} | | | |")
+                continue
+            run = c["run"]
+            cd = f"[{run['conclusion'] or run['status']}]({run['html_url']})" if run else "?"
+            tc = (c["toolchain"] or "?").removeprefix("leanprover/lean4:")
+            lines.append(f"| [{c['repo']}]({url}/tree/{b}) | {ICON[c['status']]} | "
+                         f"[`{c['sha'][:7]}`]({url}/commit/{c['sha']}) | `{tc}` | {cd} |")
+        lines.append("")
+        problems = [(c["repo"], f) for c in cells for f in c["findings"]
+                    if f["level"] != "ok"]
+        problems += [("all cells", f) for f in t["findings"]]
+        if problems:
+            lines += ["Problems:", ""]
+            for who, f in problems:
+                lines.append(f"- {ICON[f['level']]} **{who}** ({f['check']}): {f['msg']}")
+                for k, v in f.get("groups", {}).items():
+                    lines.append(f"  - `{k}`: {', '.join(v)}")
+                for k, v in f.get("names", {}).items():
+                    lines.append(f"  - `{k}`: {', '.join(v)}")
+            lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--registry", default="cells.toml")
+    ap.add_argument("--out", default=".")
+    args = ap.parse_args()
+    with open(args.registry, "rb") as f:
+        reg = tomllib.load(f)
+    token = os.environ.get("GITHUB_TOKEN")
+    data = check(collect(reg, token), reg, token)
+    path = os.path.join(args.out, "status.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            old = json.load(f)
+        if {**old, "time": None} == {**data, "time": None}:
+            data["time"] = old["time"]  # keep the files identical
+    with open(os.path.join(args.out, "status.json"), "w") as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+        f.write("\n")
+    with open(os.path.join(args.out, "README.md"), "w") as f:
+        f.write(report(data))
+    print(f"overall: {data['status']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

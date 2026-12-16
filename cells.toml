@@ -1,0 +1,34 @@
+# Registry of monitored Batteries cells.
+#
+# Each cell is checked on each listed branch. Cells on the same branch are
+# expected to agree on toolchain and on the revision of every shared package.
+
+[reference]
+# `main` cells should match the toolchain of Batteries `main`.
+batteries = "leanprover-community/batteries"
+# `nightly-testing` cells should match the toolchain of downstream-lean4 `green`.
+downstream = "leanprover/downstream-lean4"
+downstream_ref = "green"
+
+[thresholds]
+# A pin is reported once the oldest commit it misses is this many days old.
+behind_warn_days = 2
+behind_fail_days = 7
+
+[[cell]]
+repo = "leanprover-community/batteries-cell-template"
+
+[[cell]]
+repo = "leanprover-community/batteries-recycling"
+
+[[cell]]
+repo = "fgdorais/batteries-finite-streams"
+
+[[cell]]
+repo = "fgdorais/batteries-kmp"
+
+[[cell]]
+repo = "fgdorais/batteries-complex-float"
+
+[[cell]]
+repo = "fgdorais/batteries-blas"
