@@ -7,7 +7,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -122,7 +122,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -237,7 +237,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -352,7 +352,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -421,7 +421,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-finite-streams\u00bb at `86d5e3f`, `fgdorais/batteries-finite-streams@nightly-testing` is `86d903a` (behind 0.1 days)"
+     "msg": "\u00abbatteries-finite-streams\u00bb at `86d5e3f`, `fgdorais/batteries-finite-streams@nightly-testing` is `86d903a` (behind 0.2 days)"
     },
     {
      "check": "pin",
@@ -495,7 +495,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -610,7 +610,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.1 days)"
+     "msg": "batteries at `1876942`, `leanprover-community/batteries@main` is `fc33805` (behind 0.2 days)"
     }
    ],
    "info": {
@@ -693,7 +693,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `21eab20`, `fgdorais/batteries-complex-float@nightly-testing` is `cd6b0d3` (behind 0.1 days)"
+     "msg": "\u00abbatteries-complex-float\u00bb at `21eab20`, `fgdorais/batteries-complex-float@nightly-testing` is `cd6b0d3` (behind 0.2 days)"
     },
     {
      "check": "pin",
@@ -704,7 +704,7 @@
    "info": {
     "branch": "nightly-testing",
     "declarations": {
-     "count": 4983,
+     "count": 4603,
      "file": "nightly-testing.decls.txt",
      "sha256": "bfe48dc525b3ec2eb7eeab01014e9fdff9f54689b1a10515f6ebbe9d7dfdd505"
     },
@@ -780,7 +780,7 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-16"
  },
  "status": "warn",
- "time": "2026-12-17T01:57:16+00:00",
+ "time": "2026-12-17T02:06:00+00:00",
  "together": {
   "main": {
    "findings": [],
