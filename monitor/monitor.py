@@ -245,16 +245,20 @@ def check_together(branch, cells):
                                f"cells pin {name} at {len(by)} different revs",
                                groups={r[:7]: v for r, v in by.items()}))
 
+    # Each entry is (name, statement hash); the hash is None except for theorems.
     names = {
-        "modules": lambda c: (c["info"] or {}).get("modules", []),
+        "modules": lambda c: [(m, None) for m in (c["info"] or {}).get("modules", [])],
         "declarations": lambda c: c.get("decls") or [],
     }
     for what, get in names.items():
-        owners = {}
+        owners, hashes = {}, {}
         for c in live:
-            for n in set(get(c)):  # a name repeated within one cell is not a clash
+            for n, h in set(get(c)):  # a name repeated within one cell is not a clash
                 owners.setdefault(n, []).append(c["repo"])
-        clashes = {n: v for n, v in owners.items() if len(v) > 1}
+                hashes.setdefault(n, set()).add(h)
+        # Like Lean's import check: the same theorem with the same statement is no clash.
+        clashes = {n: v for n, v in owners.items()
+                   if len(set(v)) > 1 and (None in hashes[n] or len(hashes[n]) > 1)}
         if clashes:
             out.append(finding("fail", "clash",
                                f"{len(clashes)} {what} defined by more than one cell",
@@ -268,7 +272,10 @@ def load_decls(c):
     if not info or "declarations" not in info:
         return None
     text = raw(c["repo"], INFO_BRANCH, info["declarations"]["file"])
-    return text.split() if text else None
+    if not text:
+        return None
+    # One declaration per line: `name`, or `name<TAB>hash` for a theorem.
+    return [(n, h or None) for n, _, h in (l.partition("\t") for l in text.splitlines()) if n]
 
 
 def worst(findings):
