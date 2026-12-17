@@ -1,4 +1,4 @@
-# Registry of monitored Batteries cells.
+# Registry of monitored Batteries cells: the batteries-* repos.
 #
 # Each cell is checked on each listed branch. Cells on the same branch are
 # expected to agree on toolchain and on the revision of every shared package.
