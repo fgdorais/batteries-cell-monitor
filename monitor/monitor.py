@@ -287,6 +287,8 @@ def check(data, reg, token):
     for c in data["cells"]:
         if c["exists"]:
             c["decls"] = load_decls(c)
+            if c["decls"] is not None:  # the cells' own count also counts the hashes
+                c["info"]["declarations"]["count"] = len(c["decls"])
         c["findings"] = check_cell(c, data["expected_toolchain"],
                                    reg["thresholds"], token, cell_repos)
         c["status"] = worst(c["findings"])
