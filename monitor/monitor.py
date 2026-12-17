@@ -3,7 +3,9 @@
 Checks that the Batteries cells listed in `cells.toml` are on a current
 toolchain and are mutually compatible, without building any of them. All data
 comes from what the cells publish: `lean-toolchain`, `lake-manifest.json`,
-their CD Pipeline runs and, when present, `cell-info/<branch>.json`.
+their CD Pipeline runs and, when present, `<branch>.json` and
+`<branch>.decls.txt` on their `cell-info` branch, which lists the modules and
+public declarations the cell defines, so that clashes between cells show up.
 
 Usage: python3 monitor/monitor.py [--registry cells.toml] [--out .]
 
@@ -288,6 +290,8 @@ def check(data, reg, token):
     data["together"] = together
     for c in data["cells"]:
         c.pop("decls", None)
+        if c.get("info"):  # keep status.json small
+            c["info"]["modules"] = len(c["info"].get("modules", []))
     data["status"] = worst([{"level": c["status"]} for c in data["cells"]] +
                            [{"level": t["status"]} for t in together.values()])
     return data
@@ -315,17 +319,26 @@ def report(data):
         lines += [f"## `{b}`", "",
                   f"Expected toolchain: `{data['expected_toolchain'].get(b) or '?'}`. "
                   f"Together: {ICON[t['status']]}", ""]
-        lines += ["| Cell | Status | Commit | Toolchain | CD |", "|---|---|---|---|---|"]
+        lines += ["| Cell | Status | Commit | Toolchain | CD | Modules | Declarations |",
+                  "|---|---|---|---|---|---|---|"]
         for c in cells:
             url = f"https://github.com/{c['repo']}"
             if not c["exists"]:
-                lines.append(f"| [{c['repo']}]({url}) | {ICON[c['status']]} | | | |")
+                lines.append(f"| [{c['repo']}]({url}) | {ICON[c['status']]} | | | | | |")
                 continue
             run = c["run"]
             cd = f"[{run['conclusion'] or run['status']}]({run['html_url']})" if run else "?"
             tc = (c["toolchain"] or "?").removeprefix("leanprover/lean4:")
+            info = c["info"]
+            if info:
+                files = f"{url}/blob/{INFO_BRANCH}"
+                mods = f"[{info['modules']}]({files}/{b}.json)"
+                decls = f"[{info['declarations']['count']}]({files}/{info['declarations']['file']})"
+            else:
+                mods = decls = "–"
             lines.append(f"| [{c['repo']}]({url}/tree/{b}) | {ICON[c['status']]} | "
-                         f"[`{c['sha'][:7]}`]({url}/commit/{c['sha']}) | `{tc}` | {cd} |")
+                         f"[`{c['sha'][:7]}`]({url}/commit/{c['sha']}) | `{tc}` | {cd} | "
+                         f"{mods} | {decls} |")
         lines.append("")
         problems = [(c["repo"], f) for c in cells for f in c["findings"]
                     if f["level"] != "ok"]
