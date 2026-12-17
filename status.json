@@ -559,7 +559,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `1a35c90`, `fgdorais/batteries-complex-float@main` is `c03e934` (behind 0.5 days)"
+     "msg": "\u00abbatteries-complex-float\u00bb at `1a35c90`, `fgdorais/batteries-complex-float@main` is `c03e934` (behind 0.6 days)"
     },
     {
      "check": "pin",
@@ -734,7 +734,7 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-16"
  },
  "status": "fail",
- "time": "2026-12-17T01:27:24+00:00",
+ "time": "2026-12-17T01:48:38+00:00",
  "together": {
   "main": {
    "findings": [
