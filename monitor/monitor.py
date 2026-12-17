@@ -252,7 +252,7 @@ def check_together(branch, cells):
     for what, get in names.items():
         owners = {}
         for c in live:
-            for n in get(c):
+            for n in set(get(c)):  # a name repeated within one cell is not a clash
                 owners.setdefault(n, []).append(c["repo"])
         clashes = {n: v for n, v in owners.items() if len(v) > 1}
         if clashes:
