@@ -100,11 +100,25 @@ def parse_time(s):
 
 
 def missing_since(repo, rev, ref, token):
-    """Date of the oldest commit on `ref` that `rev` lacks, or None if unknown."""
+    """When `ref` first moved past `rev`, or None if unknown.
+
+    This is the date of the oldest commit that `rev` lacks on the first-parent
+    path from the head of `ref`. Commits brought in by a merge (such as a merge
+    of `main` into `nightly-testing`) keep their own older dates, so the oldest
+    missing commit overall would overstate how long `rev` has been behind.
+    """
     cmp = api(f"repos/{repo}/compare/{rev}...{ref}", token)
     if not cmp or not cmp.get("commits"):
         return None
-    return parse_time(cmp["commits"][0]["commit"]["committer"]["date"])
+    commits = cmp["commits"]
+    if cmp.get("total_commits", len(commits)) > len(commits):
+        # truncated list: the head is missing, so fall back to the oldest
+        return parse_time(commits[0]["commit"]["committer"]["date"])
+    by_sha = {c["sha"]: c for c in commits}
+    c = commits[-1]
+    while c["parents"] and c["parents"][0]["sha"] in by_sha:
+        c = by_sha[c["parents"][0]["sha"]]
+    return parse_time(c["commit"]["committer"]["date"])
 
 
 # ---------------------------------------------------------------- collecting
