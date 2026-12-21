@@ -301,7 +301,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-finite-streams\u00bb at `429e343`, `fgdorais/batteries-finite-streams@main` is `258fc2c` (behind 0.5 days)"
+     "msg": "\u00abbatteries-finite-streams\u00bb at `429e343`, `fgdorais/batteries-finite-streams@main` is `258fc2c` (behind 0.8 days)"
     }
    ],
    "info": {
@@ -531,7 +531,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `d180d59`, `fgdorais/batteries-complex-float@main` is `13dc3c3` (behind 0.5 days)"
+     "msg": "\u00abbatteries-complex-float\u00bb at `d180d59`, `fgdorais/batteries-complex-float@main` is `13dc3c3` (behind 0.8 days)"
     }
    ],
    "info": {
@@ -620,12 +620,12 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `8c7b9c6`, `fgdorais/batteries-complex-float@nightly-testing` is `93d86af` (behind 0.0 days)"
+     "msg": "\u00abbatteries-complex-float\u00bb at `8c7b9c6`, `fgdorais/batteries-complex-float@nightly-testing` is `93d86af` (behind 0.4 days)"
     },
     {
      "check": "pin",
      "level": "ok",
-     "msg": "\u00ablean4-scalar-arrays\u00bb at `68bd898`, `fgdorais/lean4-scalar-arrays@nightly-testing` is `812fd1a` (behind 0.0 days)"
+     "msg": "\u00ablean4-scalar-arrays\u00bb at `68bd898`, `fgdorais/lean4-scalar-arrays@nightly-testing` is `812fd1a` (behind 0.3 days)"
     },
     {
      "check": "cell-info",
@@ -712,7 +712,7 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-17"
  },
  "status": "fail",
- "time": "2026-12-20T21:33:59+00:00",
+ "time": "2026-12-21T05:33:50+00:00",
  "together": {
   "main": {
    "findings": [],
