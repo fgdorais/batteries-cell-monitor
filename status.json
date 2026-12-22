@@ -3,7 +3,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -101,7 +107,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -199,7 +211,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -297,7 +315,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -423,7 +447,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -521,7 +551,13 @@
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `d733b2e`, `leanprover-community/batteries@main` is `68cbc0b` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -603,17 +639,7 @@
      "check": "ci",
      "level": "fail",
      "msg": "build failure",
-     "url": "https://github.com/fgdorais/batteries-blas/actions/runs/50803141608"
-    },
-    {
-     "check": "cell pin",
-     "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `8c7b9c6`, `fgdorais/batteries-complex-float@nightly-testing` is `93d86af` (behind 0.8 days)"
-    },
-    {
-     "check": "pin",
-     "level": "ok",
-     "msg": "\u00ablean4-scalar-arrays\u00bb at `68bd898`, `fgdorais/lean4-scalar-arrays@nightly-testing` is `812fd1a` (behind 0.7 days)"
+     "url": "https://github.com/fgdorais/batteries-blas/actions/runs/50885598763"
     },
     {
      "check": "cell-info",
@@ -663,7 +689,7 @@
     {
      "inputRev": "nightly-testing",
      "name": "\u00abbatteries-complex-float\u00bb",
-     "rev": "8c7b9c6b8302854a02a593ac6e33609e6aeb3f42",
+     "rev": "93d86aff6d549afc4b89a8d592fbf0e01b55c458",
      "subDir": null,
      "url": "https://github.com/fgdorais/batteries-complex-float"
     },
@@ -677,7 +703,7 @@
     {
      "inputRev": "nightly-testing",
      "name": "\u00ablean4-scalar-arrays\u00bb",
-     "rev": "68bd898a5e78d2dca61a7a53e5faa63960da4c0e",
+     "rev": "0972e2f3a68e44aa3a12d8e38faed8bf3d7ad320",
      "subDir": null,
      "url": "https://github.com/fgdorais/lean4-scalar-arrays"
     }
@@ -685,12 +711,12 @@
    "repo": "fgdorais/batteries-blas",
    "run": {
     "conclusion": "failure",
-    "head_sha": "44bb44697e5d0667bd16b813eb03db6736d4379f",
-    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/50803141608",
+    "head_sha": "d28e252f5fcbc7899cbe516a5909206fef4ac4ff",
+    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/50885598763",
     "status": "completed",
-    "updated_at": "2026-12-21T12:48:07Z"
+    "updated_at": "2026-12-21T19:57:59Z"
    },
-   "sha": "44bb44697e5d0667bd16b813eb03db6736d4379f",
+   "sha": "d28e252f5fcbc7899cbe516a5909206fef4ac4ff",
    "status": "fail",
    "toolchain": "leanprover/lean4:nightly-2026-12-17"
   }
@@ -700,7 +726,7 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-17"
  },
  "status": "fail",
- "time": "2026-12-21T15:09:30+00:00",
+ "time": "2026-12-22T00:31:17+00:00",
  "together": {
   "main": {
    "findings": [],
