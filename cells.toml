@@ -1,5 +1,6 @@
 # Registry of monitored Batteries cells. Cells are listed by repo, whatever
-# their name; add a `[[cell]]` entry for each new cell.
+# their name; add a `[[cell]]` entry for each new cell. Half-cells, which don't
+# require Batteries, are listed and checked the same way.
 #
 # Each cell is checked on each listed branch. Cells on the same branch are
 # expected to agree on toolchain and on the revision of every shared package.
@@ -33,3 +34,6 @@ repo = "fgdorais/batteries-complex-float"
 
 [[cell]]
 repo = "fgdorais/batteries-blas"
+
+[[cell]]
+repo = "fgdorais/lean4-scalar-arrays"  # half-cell
