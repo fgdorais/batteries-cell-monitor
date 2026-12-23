@@ -843,24 +843,11 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-22"
  },
  "status": "fail",
- "time": "2026-12-23T23:09:14+00:00",
+ "time": "2026-12-23T23:11:14+00:00",
  "together": {
   "main": {
-   "findings": [
-    {
-     "check": "clash",
-     "level": "fail",
-     "msg": "1 declarations defined by more than one cell",
-     "names": {
-      "main": [
-       "fgdorais/batteries-blas",
-       "fgdorais/lean4-scalar-arrays",
-       "fgdorais/lean4-scalar-arrays"
-      ]
-     }
-    }
-   ],
-   "status": "fail"
+   "findings": [],
+   "status": "ok"
   },
   "nightly-testing": {
    "findings": [
@@ -880,21 +867,9 @@
      },
      "level": "warn",
      "msg": "cells pin leanprover/downstream-lean4/batteries at 2 different revs"
-    },
-    {
-     "check": "clash",
-     "level": "fail",
-     "msg": "1 declarations defined by more than one cell",
-     "names": {
-      "main": [
-       "fgdorais/batteries-blas",
-       "fgdorais/lean4-scalar-arrays",
-       "fgdorais/lean4-scalar-arrays"
-      ]
-     }
     }
    ],
-   "status": "fail"
+   "status": "warn"
   }
  }
 }
