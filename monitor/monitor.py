@@ -271,8 +271,10 @@ def check_together(branch, cells):
                 owners.setdefault(n, []).append(c["repo"])
                 hashes.setdefault(n, set()).add(h)
         # Like Lean's import check: the same theorem with the same statement is no clash.
+        # `main` is the entry point of an executable, whose root is never imported by a library.
         clashes = {n: v for n, v in owners.items()
-                   if len(set(v)) > 1 and (None in hashes[n] or len(hashes[n]) > 1)}
+                   if len(set(v)) > 1 and (None in hashes[n] or len(hashes[n]) > 1)
+                   and not (what == "declarations" and n == "main")}
         if clashes:
             out.append(finding("fail", "clash",
                                f"{len(clashes)} {what} defined by more than one cell",
