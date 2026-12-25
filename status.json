@@ -1,13 +1,35 @@
 {
+ "batteries": {
+  "main": {
+   "declarations": 4246,
+   "modules": 206,
+   "repo": "leanprover-community/batteries",
+   "rev": "41039541e78f106ab1736b28936b4559107dca2a",
+   "toolchain": "leanprover/lean4:v4.38.0-rc2"
+  },
+  "nightly-testing": {
+   "declarations": 4281,
+   "modules": 206,
+   "repo": "leanprover/downstream-lean4/batteries",
+   "rev": "60b825f0c5ad1d5469f8a2fdbe1b7f75b11f6cd5",
+   "toolchain": "leanprover/lean4:nightly-2026-12-24"
+  }
+ },
  "cells": [
   {
    "branch": "main",
    "exists": true,
    "findings": [
     {
-     "check": "pin",
-     "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "check": "ci",
+     "level": "unknown",
+     "msg": "build running",
+     "url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51741461947"
+    },
+    {
+     "check": "cell-info",
+     "level": "warn",
+     "msg": "cell-info is for an older commit"
     }
    ],
    "info": {
@@ -38,21 +60,21 @@
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "4530ec10e05e3779bfa23d27982ca855b49061ff",
+     "rev": "41039541e78f106ab1736b28936b4559107dca2a",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
    ],
    "repo": "leanprover-community/batteries-cell-template",
    "run": {
-    "conclusion": "success",
-    "head_sha": "a279f1b492efe9954d6208c8f1d69460e25fbc97",
-    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51678733303",
-    "status": "completed",
-    "updated_at": "2026-12-24T22:32:02Z"
+    "conclusion": null,
+    "head_sha": "95a6613dd46a3508f13900e84a4bd46d5c5f0ca0",
+    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51741461947",
+    "status": "in_progress",
+    "updated_at": "2026-12-25T06:42:04Z"
    },
-   "sha": "a279f1b492efe9954d6208c8f1d69460e25fbc97",
-   "status": "ok",
+   "sha": "95a6613dd46a3508f13900e84a4bd46d5c5f0ca0",
+   "status": "warn",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
   {
@@ -111,7 +133,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -215,7 +237,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -325,7 +347,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -473,7 +495,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -583,7 +605,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -760,7 +782,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.0 days)"
+     "msg": "batteries at `4530ec1`, `leanprover-community/batteries@main` is `4103954` (behind 0.1 days)"
     }
    ],
    "info": {
@@ -1181,11 +1203,30 @@
   "nightly-testing": "leanprover/lean4:nightly-2026-12-24"
  },
  "status": "fail",
- "time": "2026-12-25T05:56:25+00:00",
+ "time": "2026-12-25T06:43:01+00:00",
  "together": {
   "main": {
-   "findings": [],
-   "status": "ok"
+   "findings": [
+    {
+     "check": "shared package",
+     "groups": {
+      "4103954": [
+       "leanprover-community/batteries-cell-template"
+      ],
+      "4530ec1": [
+       "leanprover-community/batteries-recycling",
+       "fgdorais/batteries-finite-streams",
+       "fgdorais/batteries-kmp",
+       "fgdorais/batteries-complex-float",
+       "fgdorais/batteries-blas",
+       "fgdorais/lean4-crmath"
+      ]
+     },
+     "level": "warn",
+     "msg": "cells pin leanprover-community/batteries at 2 different revs"
+    }
+   ],
+   "status": "warn"
   },
   "nightly-testing": {
    "findings": [
