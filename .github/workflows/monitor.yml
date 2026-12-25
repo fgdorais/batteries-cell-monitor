@@ -20,8 +20,7 @@ jobs:
   # Cells publish their own declarations, but Batteries doesn't, and a half-cell
   # (a cell that doesn't require Batteries) can't see a clash with Batteries in
   # its own build. So list the declarations of Batteries itself, on each branch.
-  # lean-action restores the last cached `.lake`, so usually only the modules
-  # that changed since then are rebuilt.
+  # This builds Batteries only, never a cell, and takes a minute or two.
   batteries:
     runs-on: ubuntu-latest
     continue-on-error: true
@@ -42,13 +41,22 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Checkout Batteries
+        if: matrix.dir == 'batteries'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ${{ matrix.repo }}
           ref: ${{ matrix.ref }}
-          path: ${{ matrix.branch == 'main' && 'batteries' || 'downstream' }}
-          # downstream-lean4 is a monorepo: only Batteries and the root files
-          sparse-checkout: ${{ matrix.branch == 'main' && '' || 'batteries' }}
+          path: batteries
+
+      - name: Checkout Batteries from downstream-lean4
+        if: matrix.dir != 'batteries'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          path: downstream
+          # a monorepo: only Batteries and the root files
+          sparse-checkout: batteries
 
       - name: Build Batteries
         uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
