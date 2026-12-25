@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
   push:
     branches: [ "main" ]
-    paths: [ "cells.toml", "monitor/**" ]
+    paths: [ "cells.toml", "monitor/**", ".github/workflows/monitor.yml" ]
 
 concurrency:
-  group: monitor
+  group: monitor-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -17,18 +17,109 @@ permissions:
   actions: read
 
 jobs:
+  # Cells publish their own declarations, but Batteries doesn't, and a half-cell
+  # (a cell that doesn't require Batteries) can't see a clash with Batteries in
+  # its own build. So list the declarations of Batteries itself, on each branch.
+  # lean-action restores the last cached `.lake`, so usually only the modules
+  # that changed since then are rebuilt.
+  batteries:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - branch: main
+            repo: leanprover-community/batteries
+            ref: main
+            dir: batteries
+          - branch: nightly-testing
+            repo: leanprover/downstream-lean4
+            ref: green
+            dir: downstream/batteries
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Checkout Batteries
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: ${{ matrix.repo }}
+          ref: ${{ matrix.ref }}
+          path: ${{ matrix.branch == 'main' && 'batteries' || 'downstream' }}
+          # downstream-lean4 is a monorepo: only Batteries and the root files
+          sparse-checkout: ${{ matrix.branch == 'main' && '' || 'batteries' }}
+
+      - name: Build Batteries
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          build: true
+          lake-package-directory: ${{ matrix.dir }}
+
+      - name: List declarations
+        env:
+          BRANCH: ${{ matrix.branch }}
+          REPO: ${{ matrix.repo }}
+          DIR: ${{ matrix.dir }}
+        run: |
+          OUT="$RUNNER_TEMP/batteries"
+          mkdir -p "$OUT"
+          (cd "$DIR/.lake/build/lib/lean" && find . -name '*.olean') |
+            sed 's|^\./||; s|\.olean$||; s|/|.|g' | grep -E '^Batteries(\.|$)' |
+            sort > "$OUT/$BRANCH.modules.txt"
+          (cd "$DIR" && xargs lake env lean --run "$GITHUB_WORKSPACE/monitor/cell_info.lean") \
+            < "$OUT/$BRANCH.modules.txt" > "$OUT/$BRANCH.decls.txt"
+          export SUBDIR=""
+          if [ "$DIR" != batteries ]; then SUBDIR="batteries"; fi
+          python3 - "$OUT" <<'PY'
+          import json, os, subprocess, sys
+          env, out = os.environ, sys.argv[1]
+          rev = subprocess.run(["git", "-C", env["DIR"], "rev-parse", "HEAD"],
+                               capture_output=True, text=True, check=True).stdout.strip()
+          with open(os.path.join(out, f"{env['BRANCH']}.modules.txt")) as f:
+              modules = f.read().split()
+          with open(os.path.join(env["DIR"], "lean-toolchain")) as f:
+              toolchain = f.read().strip()
+          info = {"repo": env["REPO"], "subDir": env["SUBDIR"] or None, "rev": rev,
+                  "toolchain": toolchain, "modules": modules,
+                  "declarations": f"{env['BRANCH']}.decls.txt"}
+          with open(os.path.join(out, f"{env['BRANCH']}.json"), "w") as f:
+              json.dump(info, f, indent=1)
+          PY
+          rm "$OUT/$BRANCH.modules.txt"
+          wc -l "$OUT/$BRANCH.decls.txt"
+
+      - name: Upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: batteries-${{ matrix.branch }}
+          path: ${{ runner.temp }}/batteries
+          retention-days: 7
+
   monitor:
+    needs: batteries
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      - name: Download Batteries declarations
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          pattern: batteries-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/batteries
+
       - name: Check cells
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 monitor/monitor.py
+        run: python3 monitor/monitor.py --batteries "$RUNNER_TEMP/batteries"
 
       - name: Commit report
+        if: github.ref == 'refs/heads/main'
         run: |
           git add README.md status.json
           if git diff --cached --quiet; then

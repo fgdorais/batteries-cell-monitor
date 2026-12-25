@@ -7,7 +7,13 @@ their CD Pipeline runs and, when present, `<branch>.json` and
 `<branch>.decls.txt` on their `cell-info` branch, which lists the modules and
 public declarations the cell defines, so that clashes between cells show up.
 
-Usage: python3 monitor/monitor.py [--registry cells.toml] [--out .]
+Batteries itself publishes no declaration list, and a half-cell (a cell that
+doesn't require Batteries) can't catch a clash with Batteries in its own build.
+So the monitor workflow builds Batteries (only Batteries, never a cell) and lists
+its declarations in `<dir>/<branch>.json` and `<branch>.decls.txt`; with
+`--batteries <dir>`, every cell is also checked for clashes with Batteries.
+
+Usage: python3 monitor/monitor.py [--registry cells.toml] [--out .] [--batteries DIR]
 
 Writes `status.json` and `README.md`. Set GITHUB_TOKEN for the GitHub API
 (Actions runs and commit dates); without it those checks report "unknown".
@@ -236,8 +242,11 @@ def key(p):
     return (repo_of(p["url"]) or p["url"], p["subDir"] or "")
 
 
-def check_together(branch, cells):
-    """Cross-cell checks on one branch: toolchain, shared packages, clashes."""
+def check_together(branch, cells, batteries=None):
+    """Cross-cell checks on one branch: toolchain, shared packages, clashes.
+
+    `batteries`, if given, takes part in the clash check like one more cell.
+    """
     out = []
     live = [c for c in cells if c["exists"]]
 
@@ -266,7 +275,7 @@ def check_together(branch, cells):
     }
     for what, get in names.items():
         owners, hashes = {}, {}
-        for c in live:
+        for c in live + ([batteries] if batteries else []):
             for n, h in set(get(c)):  # a name repeated within one cell is not a clash
                 owners.setdefault(n, []).append(c["repo"])
                 hashes.setdefault(n, set()).add(h)
@@ -277,7 +286,7 @@ def check_together(branch, cells):
                    and not (what == "declarations" and n == "main")}
         if clashes:
             out.append(finding("fail", "clash",
-                               f"{len(clashes)} {what} defined by more than one cell",
+                               f"{len(clashes)} {what} defined in more than one place",
                                names=dict(sorted(clashes.items())[:50])))
     return out
 
@@ -294,11 +303,25 @@ def load_decls(c):
     return [(n, h or None) for n, _, h in (l.partition("\t") for l in text.splitlines()) if n]
 
 
+def load_batteries(path, branch):
+    """Batteries' modules and declarations on `branch`, as the workflow listed them."""
+    try:
+        with open(os.path.join(path, f"{branch}.json")) as f:
+            info = json.load(f)
+        with open(os.path.join(path, info["declarations"])) as f:
+            text = f.read()
+    except (OSError, ValueError, KeyError):
+        return None
+    name = info["repo"] + (f"/{info['subDir']}" if info.get("subDir") else "")
+    decls = [(n, h or None) for n, _, h in (l.partition("\t") for l in text.splitlines()) if n]
+    return {"repo": name, "info": info, "decls": decls}
+
+
 def worst(findings):
     return max((f["level"] for f in findings), key=RANK.get, default="ok")
 
 
-def check(data, reg, token):
+def check(data, reg, token, batteries_dir=None):
     cell_repos = {c["repo"] for c in reg["cell"]}
     for c in data["cells"]:
         if c["exists"]:
@@ -308,11 +331,21 @@ def check(data, reg, token):
         c["findings"] = check_cell(c, data["expected_toolchain"],
                                    reg["thresholds"], token, cell_repos)
         c["status"] = worst(c["findings"])
-    together = {}
+    together, batteries = {}, {}
     for b in sorted({c["branch"] for c in data["cells"]}):
-        fs = check_together(b, [c for c in data["cells"] if c["branch"] == b])
+        bat = load_batteries(batteries_dir, b) if batteries_dir else None
+        fs = check_together(b, [c for c in data["cells"] if c["branch"] == b], bat)
+        if bat:
+            i = bat["info"]
+            batteries[b] = {"repo": bat["repo"], "rev": i["rev"], "toolchain": i["toolchain"],
+                            "modules": len(i["modules"]), "declarations": len(bat["decls"])}
+        elif batteries_dir:
+            fs.append(finding("unknown", "batteries",
+                              "Batteries declarations unavailable: clashes with Batteries not checked"))
         together[b] = {"status": worst(fs), "findings": fs}
     data["together"] = together
+    if batteries:
+        data["batteries"] = batteries
     for c in data["cells"]:
         c.pop("decls", None)
         if c.get("info"):  # keep status.json small
@@ -335,7 +368,8 @@ def report(data):
              "CD Pipeline runs. On each branch, every cell should be on the expected "
              "toolchain, be green at its head, pin every dependency at the current "
              "head of the branch it tracks, and agree with the other cells on the "
-             "revision of every shared package.", "",
+             "revision of every shared package. No module or public declaration may "
+             "be defined by two cells, or by a cell and Batteries itself.", "",
              f"{ICON[data['status']]} Last change {data['time']}. "
              "This file is generated by `monitor/monitor.py`; "
              "[`status.json`](status.json) has the raw data.", ""]
@@ -344,6 +378,12 @@ def report(data):
         lines += [f"## `{b}`", "",
                   f"Expected toolchain: `{data['expected_toolchain'].get(b) or '?'}`. "
                   f"Together: {ICON[t['status']]}", ""]
+        bat = data.get("batteries", {}).get(b)
+        if bat:
+            gh ="/".join(bat["repo"].split("/")[:2])
+            lines += [f"Clashes are also checked against Batteries at "
+                      f"[`{bat['rev'][:7]}`](https://github.com/{gh}/commit/{bat['rev']}) "
+                      f"({bat['modules']} modules, {bat['declarations']} declarations).", ""]
         lines += ["| Cell | Status | Commit | Toolchain | CD | Modules | Declarations |",
                   "|---|---|---|---|---|---|---|"]
         for c in cells:
@@ -384,11 +424,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--registry", default="cells.toml")
     ap.add_argument("--out", default=".")
+    ap.add_argument("--batteries", help="directory with Batteries' declaration lists")
     args = ap.parse_args()
     with open(args.registry, "rb") as f:
         reg = tomllib.load(f)
     token = os.environ.get("GITHUB_TOKEN")
-    data = check(collect(reg, token), reg, token)
+    data = check(collect(reg, token), reg, token, args.batteries)
     path = os.path.join(args.out, "status.json")
     if os.path.exists(path):
         with open(path) as f:
