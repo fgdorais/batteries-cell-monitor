@@ -36,6 +36,9 @@ repo = "fgdorais/batteries-complex-float"
 repo = "fgdorais/batteries-blas"
 
 [[cell]]
+repo = "fgdorais/lean4-crmath"
+
+[[cell]]
 repo = "fgdorais/lean4-scalar-arrays"  # half-cell
 
 [[cell]]
