@@ -441,6 +441,15 @@ def main():
         f.write("\n")
     with open(os.path.join(args.out, "README.md"), "w") as f:
         f.write(report(data))
+    for c in data["cells"]:
+        for f in c["findings"]:
+            if f["level"] != "ok":
+                print(f"{f['level']}: {c['repo']} {c['branch']} ({f['check']}): {f['msg']}")
+    for b, t in data["together"].items():
+        for f in t["findings"]:
+            print(f"{f['level']}: {b} ({f['check']}): {f['msg']}")
+            for n, v in f.get("names", {}).items():
+                print(f"  {n}: {', '.join(v)}")
     print(f"overall: {data['status']}")
     return 0
 
