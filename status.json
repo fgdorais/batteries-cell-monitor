@@ -1,17 +1,17 @@
 {
  "batteries": {
   "main": {
-   "declarations": 4246,
+   "declarations": 4251,
    "modules": 206,
    "repo": "leanprover-community/batteries",
-   "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+   "rev": "5da06888b1dbd455c80946ed0e5cf438795979c5",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
   "nightly-testing": {
-   "declarations": 4237,
+   "declarations": 4242,
    "modules": 206,
    "repo": "leanprover/downstream-lean4/batteries",
-   "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
+   "rev": "ccf05c2feee5dd97c74e702ebc0ce49e43242d6b",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   }
  },
@@ -32,23 +32,23 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "5da06888b1dbd455c80946ed0e5cf438795979c5",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "leanprover-community/batteries-cell-template",
-    "run": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51771431992",
+    "run": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51935419528",
     "schema": 1,
-    "sha": "4bc57f182ff6730bbb1a6db5b73fb640cf90f5b8",
-    "time": "2026-12-25T10:37:25+00:00",
+    "sha": "957f0ca1aac888db34d920ce36db16313c2722a4",
+    "time": "2026-12-26T10:36:28+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "5da06888b1dbd455c80946ed0e5cf438795979c5",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -56,19 +56,25 @@
    "repo": "leanprover-community/batteries-cell-template",
    "run": {
     "conclusion": "success",
-    "head_sha": "4bc57f182ff6730bbb1a6db5b73fb640cf90f5b8",
-    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51771431992",
+    "head_sha": "957f0ca1aac888db34d920ce36db16313c2722a4",
+    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51935419528",
     "status": "completed",
-    "updated_at": "2026-12-25T10:37:30Z"
+    "updated_at": "2026-12-26T10:36:32Z"
    },
-   "sha": "4bc57f182ff6730bbb1a6db5b73fb640cf90f5b8",
+   "sha": "957f0ca1aac888db34d920ce36db16313c2722a4",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
   {
    "branch": "nightly-testing",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `1dd1b79`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "nightly-testing",
     "declarations": {
@@ -81,23 +87,23 @@
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
+      "rev": "1dd1b7981dde80e011deabdfedfa5f254e219a3a",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "leanprover-community/batteries-cell-template",
-    "run": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51903963658",
+    "run": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51942069998",
     "schema": 1,
-    "sha": "33843ab0c13f104bacacff2d4c5a48ee10a738d7",
-    "time": "2026-12-26T05:39:16+00:00",
+    "sha": "dcf261f19c3d26150c9d5ef0f04c32882afe42ef",
+    "time": "2026-12-26T11:38:18+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
+     "rev": "1dd1b7981dde80e011deabdfedfa5f254e219a3a",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -105,12 +111,12 @@
    "repo": "leanprover-community/batteries-cell-template",
    "run": {
     "conclusion": "success",
-    "head_sha": "33843ab0c13f104bacacff2d4c5a48ee10a738d7",
-    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51903963658",
+    "head_sha": "dcf261f19c3d26150c9d5ef0f04c32882afe42ef",
+    "html_url": "https://github.com/leanprover-community/batteries-cell-template/actions/runs/51942069998",
     "status": "completed",
-    "updated_at": "2026-12-26T05:39:21Z"
+    "updated_at": "2026-12-26T11:38:22Z"
    },
-   "sha": "33843ab0c13f104bacacff2d4c5a48ee10a738d7",
+   "sha": "dcf261f19c3d26150c9d5ef0f04c32882afe42ef",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
@@ -130,23 +136,23 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "5da06888b1dbd455c80946ed0e5cf438795979c5",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "leanprover-community/batteries-recycling",
-    "run": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51771792354",
+    "run": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51935761580",
     "schema": 1,
-    "sha": "ed03900d9eda472b1e2f8ebcc94c9af2bd936d92",
-    "time": "2026-12-25T10:39:35+00:00",
+    "sha": "a22e6c1a1650ee750aba4288617f93922ccfcdc0",
+    "time": "2026-12-26T10:39:07+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "5da06888b1dbd455c80946ed0e5cf438795979c5",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -154,19 +160,25 @@
    "repo": "leanprover-community/batteries-recycling",
    "run": {
     "conclusion": "success",
-    "head_sha": "ed03900d9eda472b1e2f8ebcc94c9af2bd936d92",
-    "html_url": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51771792354",
+    "head_sha": "a22e6c1a1650ee750aba4288617f93922ccfcdc0",
+    "html_url": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51935761580",
     "status": "completed",
-    "updated_at": "2026-12-25T10:39:40Z"
+    "updated_at": "2026-12-26T10:39:12Z"
    },
-   "sha": "ed03900d9eda472b1e2f8ebcc94c9af2bd936d92",
+   "sha": "a22e6c1a1650ee750aba4288617f93922ccfcdc0",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
   {
    "branch": "nightly-testing",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `1dd1b79`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.0 days)"
+    }
+   ],
    "info": {
     "branch": "nightly-testing",
     "declarations": {
@@ -179,23 +191,23 @@
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
+      "rev": "1dd1b7981dde80e011deabdfedfa5f254e219a3a",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "leanprover-community/batteries-recycling",
-    "run": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51903961914",
+    "run": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51942067505",
     "schema": 1,
-    "sha": "041ce9445d6649cdd78f88ef1c716e212f0301a8",
-    "time": "2026-12-26T05:39:06+00:00",
+    "sha": "aa3a0a487140845035fd80d9b2fc294bda650440",
+    "time": "2026-12-26T11:37:51+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
+     "rev": "1dd1b7981dde80e011deabdfedfa5f254e219a3a",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -203,19 +215,25 @@
    "repo": "leanprover-community/batteries-recycling",
    "run": {
     "conclusion": "success",
-    "head_sha": "041ce9445d6649cdd78f88ef1c716e212f0301a8",
-    "html_url": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51903961914",
+    "head_sha": "aa3a0a487140845035fd80d9b2fc294bda650440",
+    "html_url": "https://github.com/leanprover-community/batteries-recycling/actions/runs/51942067505",
     "status": "completed",
-    "updated_at": "2026-12-26T05:39:09Z"
+    "updated_at": "2026-12-26T11:37:56Z"
    },
-   "sha": "041ce9445d6649cdd78f88ef1c716e212f0301a8",
+   "sha": "aa3a0a487140845035fd80d9b2fc294bda650440",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `00039a7`, `leanprover-community/batteries@main` is `5da0688` (behind 0.2 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -228,23 +246,23 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "fgdorais/batteries-finite-streams",
-    "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51810321534",
+    "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51924765782",
     "schema": 1,
-    "sha": "014436a9ebe2ded9c5466e4998c4f4d15c0d571c",
-    "time": "2026-12-25T15:55:02+00:00",
+    "sha": "b720acd7a86cf8e39e3780340cba4d91e71052b5",
+    "time": "2026-12-26T08:57:10+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -252,12 +270,12 @@
    "repo": "fgdorais/batteries-finite-streams",
    "run": {
     "conclusion": "success",
-    "head_sha": "014436a9ebe2ded9c5466e4998c4f4d15c0d571c",
-    "html_url": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51810321534",
+    "head_sha": "b720acd7a86cf8e39e3780340cba4d91e71052b5",
+    "html_url": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51924765782",
     "status": "completed",
-    "updated_at": "2026-12-25T15:55:08Z"
+    "updated_at": "2026-12-26T08:57:15Z"
    },
-   "sha": "014436a9ebe2ded9c5466e4998c4f4d15c0d571c",
+   "sha": "b720acd7a86cf8e39e3780340cba4d91e71052b5",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
@@ -268,7 +286,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `f007e1b`, `leanprover/downstream-lean4@green` is `51cf6db` (behind 0.7 days)"
+     "msg": "batteries at `51cf6db`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.3 days)"
     }
    ],
    "info": {
@@ -283,23 +301,23 @@
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "f007e1b23db69e24cf628103eeb1ed8a327d1085",
+      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "fgdorais/batteries-finite-streams",
-    "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51825184401",
+    "run": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51924862959",
     "schema": 1,
-    "sha": "150b9cf5e003bf3c09d86bdfb4bd02bb2e494018",
-    "time": "2026-12-25T17:56:26+00:00",
+    "sha": "f3a2d5d9d452acaf087bed6e4673b3e501455cc7",
+    "time": "2026-12-26T08:58:35+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "f007e1b23db69e24cf628103eeb1ed8a327d1085",
+     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -307,19 +325,30 @@
    "repo": "fgdorais/batteries-finite-streams",
    "run": {
     "conclusion": "success",
-    "head_sha": "150b9cf5e003bf3c09d86bdfb4bd02bb2e494018",
-    "html_url": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51825184401",
+    "head_sha": "f3a2d5d9d452acaf087bed6e4673b3e501455cc7",
+    "html_url": "https://github.com/fgdorais/batteries-finite-streams/actions/runs/51924862959",
     "status": "completed",
-    "updated_at": "2026-12-25T17:56:31Z"
+    "updated_at": "2026-12-26T08:58:40Z"
    },
-   "sha": "150b9cf5e003bf3c09d86bdfb4bd02bb2e494018",
+   "sha": "f3a2d5d9d452acaf087bed6e4673b3e501455cc7",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "cell pin",
+     "level": "ok",
+     "msg": "\u00abbatteries-finite-streams\u00bb at `014436a`, `fgdorais/batteries-finite-streams@main` is `b720acd` (behind 0.2 days)"
+    },
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `00039a7`, `leanprover-community/batteries@main` is `5da0688` (behind 0.2 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -339,16 +368,16 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "fgdorais/batteries-kmp",
-    "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51821067615",
+    "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51909687934",
     "schema": 1,
-    "sha": "7c8a8985fc6d043fe218eeb933d6cc2867468307",
-    "time": "2026-12-25T17:22:24+00:00",
+    "sha": "c5a7f66611d485b26b833ed7012010a077d1e7aa",
+    "time": "2026-12-26T06:33:26+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
@@ -362,7 +391,7 @@
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -370,12 +399,12 @@
    "repo": "fgdorais/batteries-kmp",
    "run": {
     "conclusion": "success",
-    "head_sha": "7c8a8985fc6d043fe218eeb933d6cc2867468307",
-    "html_url": "https://github.com/fgdorais/batteries-kmp/actions/runs/51821067615",
+    "head_sha": "c5a7f66611d485b26b833ed7012010a077d1e7aa",
+    "html_url": "https://github.com/fgdorais/batteries-kmp/actions/runs/51909687934",
     "status": "completed",
-    "updated_at": "2026-12-25T17:22:28Z"
+    "updated_at": "2026-12-26T06:33:31Z"
    },
-   "sha": "7c8a8985fc6d043fe218eeb933d6cc2867468307",
+   "sha": "c5a7f66611d485b26b833ed7012010a077d1e7aa",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
@@ -386,7 +415,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `757b462`, `leanprover/downstream-lean4@green` is `51cf6db` (behind 0.1 days)"
+     "msg": "batteries at `51cf6db`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.3 days)"
     }
    ],
    "info": {
@@ -401,37 +430,37 @@
      {
       "inputRev": "nightly-testing",
       "name": "\u00abbatteries-finite-streams\u00bb",
-      "rev": "150b9cf5e003bf3c09d86bdfb4bd02bb2e494018",
+      "rev": "f3a2d5d9d452acaf087bed6e4673b3e501455cc7",
       "subDir": null,
       "url": "https://github.com/fgdorais/batteries-finite-streams"
      },
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "fgdorais/batteries-kmp",
-    "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51888780608",
+    "run": "https://github.com/fgdorais/batteries-kmp/actions/runs/51934495545",
     "schema": 1,
-    "sha": "6b94d2fa0eea14008afe30b8d95c62d914e03123",
-    "time": "2026-12-26T03:14:24+00:00",
+    "sha": "56a83f5ab0ab3c7097732e2dd4ac5f2bf87914b8",
+    "time": "2026-12-26T10:28:06+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "nightly-testing",
      "name": "\u00abbatteries-finite-streams\u00bb",
-     "rev": "150b9cf5e003bf3c09d86bdfb4bd02bb2e494018",
+     "rev": "f3a2d5d9d452acaf087bed6e4673b3e501455cc7",
      "subDir": null,
      "url": "https://github.com/fgdorais/batteries-finite-streams"
     },
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -439,19 +468,25 @@
    "repo": "fgdorais/batteries-kmp",
    "run": {
     "conclusion": "success",
-    "head_sha": "6b94d2fa0eea14008afe30b8d95c62d914e03123",
-    "html_url": "https://github.com/fgdorais/batteries-kmp/actions/runs/51888780608",
+    "head_sha": "56a83f5ab0ab3c7097732e2dd4ac5f2bf87914b8",
+    "html_url": "https://github.com/fgdorais/batteries-kmp/actions/runs/51934495545",
     "status": "completed",
-    "updated_at": "2026-12-26T03:14:29Z"
+    "updated_at": "2026-12-26T10:28:10Z"
    },
-   "sha": "6b94d2fa0eea14008afe30b8d95c62d914e03123",
+   "sha": "56a83f5ab0ab3c7097732e2dd4ac5f2bf87914b8",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `00039a7`, `leanprover-community/batteries@main` is `5da0688` (behind 0.2 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -464,23 +499,23 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "fgdorais/batteries-complex-float",
-    "run": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51764950981",
+    "run": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51909788420",
     "schema": 1,
-    "sha": "c43ec289aa53c49d0bbf5c69a31ff863cded944d",
-    "time": "2026-12-25T09:44:34+00:00",
+    "sha": "d4d1013aa394ef3b8e801ffb8c8bfc2e30138879",
+    "time": "2026-12-26T06:34:33+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -488,12 +523,12 @@
    "repo": "fgdorais/batteries-complex-float",
    "run": {
     "conclusion": "success",
-    "head_sha": "c43ec289aa53c49d0bbf5c69a31ff863cded944d",
-    "html_url": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51764950981",
+    "head_sha": "d4d1013aa394ef3b8e801ffb8c8bfc2e30138879",
+    "html_url": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51909788420",
     "status": "completed",
-    "updated_at": "2026-12-25T09:44:38Z"
+    "updated_at": "2026-12-26T06:34:38Z"
    },
-   "sha": "c43ec289aa53c49d0bbf5c69a31ff863cded944d",
+   "sha": "d4d1013aa394ef3b8e801ffb8c8bfc2e30138879",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
@@ -504,7 +539,7 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `757b462`, `leanprover/downstream-lean4@green` is `51cf6db` (behind 0.1 days)"
+     "msg": "batteries at `51cf6db`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.3 days)"
     }
    ],
    "info": {
@@ -519,23 +554,23 @@
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "fgdorais/batteries-complex-float",
-    "run": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51888780210",
+    "run": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51934394564",
     "schema": 1,
-    "sha": "3351b5dccc042616a0b10d7dc77eb7e2ca30fabd",
-    "time": "2026-12-26T03:14:29+00:00",
+    "sha": "d3ecf732d92cc12ca3ecedcc135d3256c1c14c40",
+    "time": "2026-12-26T10:26:53+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -543,19 +578,30 @@
    "repo": "fgdorais/batteries-complex-float",
    "run": {
     "conclusion": "success",
-    "head_sha": "3351b5dccc042616a0b10d7dc77eb7e2ca30fabd",
-    "html_url": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51888780210",
+    "head_sha": "d3ecf732d92cc12ca3ecedcc135d3256c1c14c40",
+    "html_url": "https://github.com/fgdorais/batteries-complex-float/actions/runs/51934394564",
     "status": "completed",
-    "updated_at": "2026-12-26T03:14:34Z"
+    "updated_at": "2026-12-26T10:26:57Z"
    },
-   "sha": "3351b5dccc042616a0b10d7dc77eb7e2ca30fabd",
+   "sha": "d3ecf732d92cc12ca3ecedcc135d3256c1c14c40",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "cell pin",
+     "level": "ok",
+     "msg": "\u00abbatteries-complex-float\u00bb at `c43ec28`, `fgdorais/batteries-complex-float@main` is `d4d1013` (behind 0.3 days)"
+    },
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `00039a7`, `leanprover-community/batteries@main` is `5da0688` (behind 0.2 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
@@ -575,7 +621,7 @@
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      },
@@ -588,10 +634,10 @@
      }
     ],
     "repo": "fgdorais/batteries-blas",
-    "run": "https://github.com/fgdorais/batteries-blas/actions/runs/51822229398",
+    "run": "https://github.com/fgdorais/batteries-blas/actions/runs/51910556442",
     "schema": 1,
-    "sha": "e1d3a3e789f4942abaa334c6a9f9da0c0e1f879f",
-    "time": "2026-12-25T17:47:49+00:00",
+    "sha": "884cfffcdbde09b2be83ba00466eca13ba50e721",
+    "time": "2026-12-26T06:53:47+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
@@ -605,7 +651,7 @@
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     },
@@ -620,12 +666,12 @@
    "repo": "fgdorais/batteries-blas",
    "run": {
     "conclusion": "success",
-    "head_sha": "e1d3a3e789f4942abaa334c6a9f9da0c0e1f879f",
-    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/51822229398",
+    "head_sha": "884cfffcdbde09b2be83ba00466eca13ba50e721",
+    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/51910556442",
     "status": "completed",
-    "updated_at": "2026-12-25T17:47:53Z"
+    "updated_at": "2026-12-26T06:53:52Z"
    },
-   "sha": "e1d3a3e789f4942abaa334c6a9f9da0c0e1f879f",
+   "sha": "884cfffcdbde09b2be83ba00466eca13ba50e721",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
@@ -634,14 +680,25 @@
    "exists": true,
    "findings": [
     {
+     "check": "ci",
+     "level": "fail",
+     "msg": "build failure",
+     "url": "https://github.com/fgdorais/batteries-blas/actions/runs/51916647889"
+    },
+    {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00abbatteries-complex-float\u00bb at `f92b0b8`, `fgdorais/batteries-complex-float@nightly-testing` is `3351b5d` (behind 0.1 days)"
+     "msg": "\u00abbatteries-complex-float\u00bb at `6b561af`, `fgdorais/batteries-complex-float@nightly-testing` is `d3ecf73` (behind 0.1 days)"
     },
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `f007e1b`, `leanprover/downstream-lean4@green` is `51cf6db` (behind 0.7 days)"
+     "msg": "batteries at `51cf6db`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.3 days)"
+    },
+    {
+     "check": "cell-info",
+     "level": "warn",
+     "msg": "cell-info is for an older commit"
     }
    ],
    "info": {
@@ -676,24 +733,24 @@
      }
     ],
     "repo": "fgdorais/batteries-blas",
-    "run": "https://github.com/fgdorais/batteries-blas/actions/runs/51864657675",
+    "run": "https://github.com/fgdorais/batteries-blas/actions/runs/51911893650",
     "schema": 1,
-    "sha": "6db51c980ce2b2cc50f45ed66ac0fd7264ca7564",
-    "time": "2026-12-25T23:47:07+00:00",
+    "sha": "8b3d0ae578f178efd8e975a19fa85125d2d3226a",
+    "time": "2026-12-26T06:57:52+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "nightly-testing",
      "name": "\u00abbatteries-complex-float\u00bb",
-     "rev": "f92b0b8fa4c2f42270eebe448c613ca970a9f6cf",
+     "rev": "6b561afff5a6e1f3ef6e2680fda520e3d78501ed",
      "subDir": null,
      "url": "https://github.com/fgdorais/batteries-complex-float"
     },
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "f007e1b23db69e24cf628103eeb1ed8a327d1085",
+     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     },
@@ -707,49 +764,55 @@
    ],
    "repo": "fgdorais/batteries-blas",
    "run": {
-    "conclusion": "success",
-    "head_sha": "6db51c980ce2b2cc50f45ed66ac0fd7264ca7564",
-    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/51864657675",
+    "conclusion": "failure",
+    "head_sha": "6dd32a8f9bc01d43abc8e6d5f8965b76e5c4c28b",
+    "html_url": "https://github.com/fgdorais/batteries-blas/actions/runs/51916647889",
     "status": "completed",
-    "updated_at": "2026-12-25T23:47:13Z"
+    "updated_at": "2026-12-26T07:50:57Z"
    },
-   "sha": "6db51c980ce2b2cc50f45ed66ac0fd7264ca7564",
-   "status": "ok",
+   "sha": "6dd32a8f9bc01d43abc8e6d5f8965b76e5c4c28b",
+   "status": "fail",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
   {
    "branch": "main",
    "exists": true,
-   "findings": [],
+   "findings": [
+    {
+     "check": "pin",
+     "level": "ok",
+     "msg": "batteries at `00039a7`, `leanprover-community/batteries@main` is `5da0688` (behind 0.2 days)"
+    }
+   ],
    "info": {
     "branch": "main",
     "declarations": {
-     "count": 762,
+     "count": 778,
      "file": "main.decls.txt",
-     "sha256": "2ec56a4c9c7c0cd9e68dd946bfd33fe600eb3efc64eedfd9a7765a2cf367890e"
+     "sha256": "9e1f61e1c70a48feba94ce21ffcf5dd7dee78d2ef9bddf6f7f6406a81fcd3eee"
     },
-    "modules": 84,
+    "modules": 87,
     "packages": [
      {
       "inputRev": "main",
       "name": "batteries",
-      "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+      "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
       "subDir": null,
       "url": "https://github.com/leanprover-community/batteries"
      }
     ],
     "repo": "fgdorais/lean4-crmath",
-    "run": "https://github.com/fgdorais/lean4-crmath/actions/runs/51903056147",
+    "run": "https://github.com/fgdorais/lean4-crmath/actions/runs/51910032330",
     "schema": 1,
-    "sha": "a40440a364e5e1dd7e28c9cf33c594aeee4e113a",
-    "time": "2026-12-26T05:30:16+00:00",
+    "sha": "cef99e49526ecad5a938ab93906df9666737f4fa",
+    "time": "2026-12-26T06:37:16+00:00",
     "toolchain": "leanprover/lean4:v4.38.0-rc2"
    },
    "packages": [
     {
      "inputRev": "main",
      "name": "batteries",
-     "rev": "de243493a8994b2a0a571649a592d3318084efcc",
+     "rev": "00039a73925e2518a9ad449e39f3f84d8805f8d8",
      "subDir": null,
      "url": "https://github.com/leanprover-community/batteries"
     }
@@ -757,12 +820,12 @@
    "repo": "fgdorais/lean4-crmath",
    "run": {
     "conclusion": "success",
-    "head_sha": "a40440a364e5e1dd7e28c9cf33c594aeee4e113a",
-    "html_url": "https://github.com/fgdorais/lean4-crmath/actions/runs/51903056147",
+    "head_sha": "cef99e49526ecad5a938ab93906df9666737f4fa",
+    "html_url": "https://github.com/fgdorais/lean4-crmath/actions/runs/51910032330",
     "status": "completed",
-    "updated_at": "2026-12-26T05:30:20Z"
+    "updated_at": "2026-12-26T06:37:21Z"
    },
-   "sha": "a40440a364e5e1dd7e28c9cf33c594aeee4e113a",
+   "sha": "cef99e49526ecad5a938ab93906df9666737f4fa",
    "status": "ok",
    "toolchain": "leanprover/lean4:v4.38.0-rc2"
   },
@@ -773,38 +836,38 @@
     {
      "check": "pin",
      "level": "ok",
-     "msg": "batteries at `757b462`, `leanprover/downstream-lean4@green` is `51cf6db` (behind 0.1 days)"
+     "msg": "batteries at `51cf6db`, `leanprover/downstream-lean4@green` is `ccf05c2` (behind 0.3 days)"
     }
    ],
    "info": {
     "branch": "nightly-testing",
     "declarations": {
-     "count": 762,
+     "count": 778,
      "file": "nightly-testing.decls.txt",
-     "sha256": "2ec56a4c9c7c0cd9e68dd946bfd33fe600eb3efc64eedfd9a7765a2cf367890e"
+     "sha256": "9e1f61e1c70a48feba94ce21ffcf5dd7dee78d2ef9bddf6f7f6406a81fcd3eee"
     },
-    "modules": 84,
+    "modules": 87,
     "packages": [
      {
       "inputRev": "green",
       "name": "batteries",
-      "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+      "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
       "subDir": "batteries",
       "url": "https://github.com/leanprover/downstream-lean4"
      }
     ],
     "repo": "fgdorais/lean4-crmath",
-    "run": "https://github.com/fgdorais/lean4-crmath/actions/runs/51903186246",
+    "run": "https://github.com/fgdorais/lean4-crmath/actions/runs/51934429642",
     "schema": 1,
-    "sha": "4a9cf2136d48b1a7da5a82020752312897c60c1f",
-    "time": "2026-12-26T05:31:54+00:00",
+    "sha": "a07445b1db4b08f987d3dd5b913efc61e677dbca",
+    "time": "2026-12-26T10:27:25+00:00",
     "toolchain": "leanprover/lean4:nightly-2026-12-25"
    },
    "packages": [
     {
      "inputRev": "green",
      "name": "batteries",
-     "rev": "757b46249a06181d3e12b62fb2d1b6a08a46e2e0",
+     "rev": "51cf6dbc851a49b3cfa6a9f513a37299f954eeea",
      "subDir": "batteries",
      "url": "https://github.com/leanprover/downstream-lean4"
     }
@@ -812,12 +875,12 @@
    "repo": "fgdorais/lean4-crmath",
    "run": {
     "conclusion": "success",
-    "head_sha": "4a9cf2136d48b1a7da5a82020752312897c60c1f",
-    "html_url": "https://github.com/fgdorais/lean4-crmath/actions/runs/51903186246",
+    "head_sha": "a07445b1db4b08f987d3dd5b913efc61e677dbca",
+    "html_url": "https://github.com/fgdorais/lean4-crmath/actions/runs/51934429642",
     "status": "completed",
-    "updated_at": "2026-12-26T05:32:00Z"
+    "updated_at": "2026-12-26T10:27:29Z"
    },
-   "sha": "4a9cf2136d48b1a7da5a82020752312897c60c1f",
+   "sha": "a07445b1db4b08f987d3dd5b913efc61e677dbca",
    "status": "ok",
    "toolchain": "leanprover/lean4:nightly-2026-12-25"
   },
@@ -894,7 +957,7 @@
     {
      "check": "cell pin",
      "level": "ok",
-     "msg": "\u00ablean4-scalar-arrays\u00bb at `710f2b6`, `fgdorais/lean4-scalar-arrays@main` is `d794a66` (behind 0.8 days)"
+     "msg": "\u00ablean4-scalar-arrays\u00bb at `710f2b6`, `fgdorais/lean4-scalar-arrays@main` is `d794a66` (behind 1.1 days)"
     }
    ],
    "info": {
@@ -1122,8 +1185,8 @@
   "main": "leanprover/lean4:v4.38.0-rc2",
   "nightly-testing": "leanprover/lean4:nightly-2026-12-25"
  },
- "status": "warn",
- "time": "2026-12-26T05:50:20+00:00",
+ "status": "fail",
+ "time": "2026-12-26T12:59:03+00:00",
  "together": {
   "main": {
    "findings": [
@@ -1140,6 +1203,24 @@
      },
      "level": "warn",
      "msg": "cells pin fgdorais/lean4-scalar-arrays at 2 different revs"
+    },
+    {
+     "check": "shared package",
+     "groups": {
+      "00039a7": [
+       "fgdorais/batteries-finite-streams",
+       "fgdorais/batteries-kmp",
+       "fgdorais/batteries-complex-float",
+       "fgdorais/batteries-blas",
+       "fgdorais/lean4-crmath"
+      ],
+      "5da0688": [
+       "leanprover-community/batteries-cell-template",
+       "leanprover-community/batteries-recycling"
+      ]
+     },
+     "level": "warn",
+     "msg": "cells pin leanprover-community/batteries at 2 different revs"
     }
    ],
    "status": "warn"
@@ -1149,22 +1230,20 @@
     {
      "check": "shared package",
      "groups": {
-      "51cf6db": [
+      "1dd1b79": [
        "leanprover-community/batteries-cell-template",
        "leanprover-community/batteries-recycling"
       ],
-      "757b462": [
+      "51cf6db": [
+       "fgdorais/batteries-finite-streams",
        "fgdorais/batteries-kmp",
        "fgdorais/batteries-complex-float",
+       "fgdorais/batteries-blas",
        "fgdorais/lean4-crmath"
-      ],
-      "f007e1b": [
-       "fgdorais/batteries-finite-streams",
-       "fgdorais/batteries-blas"
       ]
      },
      "level": "warn",
-     "msg": "cells pin leanprover/downstream-lean4/batteries at 3 different revs"
+     "msg": "cells pin leanprover/downstream-lean4/batteries at 2 different revs"
     }
    ],
    "status": "warn"
