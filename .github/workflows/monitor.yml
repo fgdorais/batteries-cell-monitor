@@ -124,7 +124,9 @@ jobs:
       - name: Check cells
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 monitor/monitor.py --batteries "$RUNNER_TEMP/batteries"
+          # doc-gen4's search index of Mathlib's documentation (JSON, despite the name)
+          MATHLIB_INDEX: https://leanprover-community.github.io/mathlib4_docs/declarations/declaration-data.bmp
+        run: python3 monitor/monitor.py --batteries "$RUNNER_TEMP/batteries" --mathlib "$MATHLIB_INDEX"
 
       - name: Commit report
         if: github.ref == 'refs/heads/main'

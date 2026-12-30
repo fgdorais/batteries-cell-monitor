@@ -13,7 +13,15 @@ So the monitor workflow builds Batteries (only Batteries, never a cell) and list
 its declarations in `<dir>/<branch>.json` and `<branch>.decls.txt`; with
 `--batteries <dir>`, every cell is also checked for clashes with Batteries.
 
+With `--mathlib <url>`, the names are also compared with Mathlib's, as listed in
+the search index of its documentation (`declarations/declaration-data.bmp`, a
+JSON file despite its name, written by doc-gen4). Matches there only warn: the
+index has no statements, so it can't tell a real clash from the same theorem
+stated in both places, and it follows Mathlib's `master`, whatever toolchain a
+cell is on.
+
 Usage: python3 monitor/monitor.py [--registry cells.toml] [--out .] [--batteries DIR]
+                                  [--mathlib URL]
 
 Writes `status.json` and `README.md`. Set GITHUB_TOKEN for the GitHub API
 (Actions runs and commit dates); without it those checks report "unknown".
@@ -21,6 +29,7 @@ Writes `status.json` and `README.md`. Set GITHUB_TOKEN for the GitHub API
 
 import argparse
 import datetime as dt
+import email.utils
 import json
 import os
 import subprocess
@@ -317,11 +326,76 @@ def load_batteries(path, branch):
     return {"repo": name, "info": info, "decls": decls}
 
 
+# Modules from Lean itself (a cell's own build already catches those clashes) and
+# Batteries (checked exactly with `--batteries`) are left out of Mathlib's index.
+MATHLIB_SKIP = {"Init", "Lean", "Std", "Lake", "Batteries"}
+
+
+def load_mathlib(url):
+    """Modules and declarations in Mathlib's documentation (and its dependencies').
+
+    Returns `{"date", "modules": {module}, "decls": {name: (module, kind)}}`, or
+    None if the index can't be read. doc-gen4 lists every declaration with a
+    source position, except internal ones, auxiliary recursors and matchers.
+    """
+    req = urllib.request.Request(url, headers={"User-Agent": "batteries-cell-monitor"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            date = r.headers.get("Last-Modified")
+            index = json.load(r)
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        print(f"Mathlib index unavailable: {e}", file=sys.stderr)
+        return None
+    keep = lambda m: m.split(".", 1)[0] not in MATHLIB_SKIP
+    url_module = {v["url"]: m for m, v in index.get("modules", {}).items()}
+    decls = {}
+    for n, d in index.get("declarations", {}).items():
+        m = url_module.get(d["docLink"].split("#", 1)[0])
+        if m is None or keep(m):
+            decls[n] = (m or "?", d.get("kind", "?"))
+    if date:
+        try:
+            date = email.utils.parsedate_to_datetime(date).date().isoformat()
+        except (TypeError, ValueError):
+            pass
+    return {"date": date, "modules": {m for m in url_module.values() if keep(m)},
+            "decls": decls}
+
+
+def check_mathlib(cells, mathlib):
+    """Warn about cell modules and declarations that Mathlib also has."""
+    out = []
+    mods, decls = {}, {}
+    for c in cells:
+        if not c["exists"]:
+            continue
+        for m in set((c["info"] or {}).get("modules", [])):
+            if m in mathlib["modules"]:
+                mods.setdefault(m, []).append(c["repo"])
+        for n, _ in set(c.get("decls") or []):
+            if n in mathlib["decls"] and n != "main":
+                decls.setdefault(n, []).append(c["repo"])
+    if mods:
+        out.append(finding("warn", "mathlib",
+                           f"{len(mods)} modules also in Mathlib",
+                           names={m: v + ["Mathlib"] for m, v in sorted(mods.items())[:50]}))
+    if decls:
+        names = {}
+        for n, v in sorted(decls.items())[:50]:
+            m, kind = mathlib["decls"][n]
+            names[n] = v + [f"{m} ({kind})"]
+        out.append(finding("warn", "mathlib",
+                           f"{len(decls)} declarations also in Mathlib "
+                           "(a theorem with the same statement is no clash)",
+                           names=names))
+    return out
+
+
 def worst(findings):
     return max((f["level"] for f in findings), key=RANK.get, default="ok")
 
 
-def check(data, reg, token, batteries_dir=None):
+def check(data, reg, token, batteries_dir=None, mathlib_url=None):
     cell_repos = {c["repo"] for c in reg["cell"]}
     for c in data["cells"]:
         if c["exists"]:
@@ -332,6 +406,11 @@ def check(data, reg, token, batteries_dir=None):
                                    reg["thresholds"], token, cell_repos)
         c["status"] = worst(c["findings"])
     together, batteries = {}, {}
+    mathlib = load_mathlib(mathlib_url) if mathlib_url else None
+    if mathlib:
+        data["mathlib"] = {"url": mathlib_url, "date": mathlib["date"],
+                           "modules": len(mathlib["modules"]),
+                           "declarations": len(mathlib["decls"])}
     for b in sorted({c["branch"] for c in data["cells"]}):
         bat = load_batteries(batteries_dir, b) if batteries_dir else None
         fs = check_together(b, [c for c in data["cells"] if c["branch"] == b], bat)
@@ -342,6 +421,11 @@ def check(data, reg, token, batteries_dir=None):
         elif batteries_dir:
             fs.append(finding("unknown", "batteries",
                               "Batteries declarations unavailable: clashes with Batteries not checked"))
+        if mathlib:
+            fs += check_mathlib([c for c in data["cells"] if c["branch"] == b], mathlib)
+        elif mathlib_url:
+            fs.append(finding("unknown", "mathlib",
+                              "Mathlib's documentation index unavailable: names not compared"))
         together[b] = {"status": worst(fs), "findings": fs}
     data["together"] = together
     if batteries:
@@ -369,10 +453,19 @@ def report(data):
              "toolchain, be green at its head, pin every dependency at the current "
              "head of the branch it tracks, and agree with the other cells on the "
              "revision of every shared package. No module or public declaration may "
-             "be defined by two cells, or by a cell and Batteries itself.", "",
-             f"{ICON[data['status']]} Last change {data['time']}. "
-             "This file is generated by `monitor/monitor.py`; "
-             "[`status.json`](status.json) has the raw data.", ""]
+             "be defined by two cells, or by a cell and Batteries itself.", ""]
+    ml = data.get("mathlib")
+    if ml:
+        lines += ["Names are also compared with Mathlib's, from the search index of "
+                  f"[its documentation]({ml['url'].rsplit('/declarations/', 1)[0]}/) "
+                  f"(built {ml['date'] or 'at an unknown date'} from `master`; "
+                  f"{ml['modules']} modules, {ml['declarations']} declarations, "
+                  "which also cover Mathlib's other dependencies but not Lean or Batteries). A match there is only a warning: "
+                  "the index has no statements, so the same theorem stated in both "
+                  "places looks the same as a real clash.", ""]
+    lines += [f"{ICON[data['status']]} Last change {data['time']}. "
+              "This file is generated by `monitor/monitor.py`; "
+              "[`status.json`](status.json) has the raw data.", ""]
     for b, t in data["together"].items():
         cells = [c for c in data["cells"] if c["branch"] == b]
         lines += [f"## `{b}`", "",
@@ -425,11 +518,12 @@ def main():
     ap.add_argument("--registry", default="cells.toml")
     ap.add_argument("--out", default=".")
     ap.add_argument("--batteries", help="directory with Batteries' declaration lists")
+    ap.add_argument("--mathlib", help="URL of Mathlib's doc-gen4 declaration-data.bmp")
     args = ap.parse_args()
     with open(args.registry, "rb") as f:
         reg = tomllib.load(f)
     token = os.environ.get("GITHUB_TOKEN")
-    data = check(collect(reg, token), reg, token, args.batteries)
+    data = check(collect(reg, token), reg, token, args.batteries, args.mathlib)
     path = os.path.join(args.out, "status.json")
     if os.path.exists(path):
         with open(path) as f:
