@@ -36,7 +36,7 @@ repo = "fgdorais/batteries-complex-float"
 repo = "fgdorais/batteries-blas"
 
 [[cell]]
-repo = "fgdorais/batteries-algebraic-theories"
+repo = "fgdorais/batteries-equational"
 
 [[cell]]
 repo = "fgdorais/lean4-crmath"
