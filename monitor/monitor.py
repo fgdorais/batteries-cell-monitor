@@ -544,6 +544,10 @@ def main():
             print(f"{f['level']}: {b} ({f['check']}): {f['msg']}")
             for n, v in f.get("names", {}).items():
                 print(f"  {n}: {', '.join(v)}")
+    ml = data.get("mathlib")
+    if ml:
+        print(f"Mathlib index of {ml['date']}: {ml['modules']} modules, "
+              f"{ml['declarations']} declarations")
     print(f"overall: {data['status']}")
     return 0
 
