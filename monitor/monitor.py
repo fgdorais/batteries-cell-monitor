@@ -328,7 +328,7 @@ def load_batteries(path, branch):
 
 # Modules from Lean itself (a cell's own build already catches those clashes) and
 # Batteries (checked exactly with `--batteries`) are left out of Mathlib's index.
-MATHLIB_SKIP = {"Init", "Lean", "Std", "Lake", "Batteries"}
+MATHLIB_SKIP = set()  # PROBE
 
 
 def load_mathlib(url):
@@ -381,7 +381,7 @@ def check_mathlib(cells, mathlib):
                            names={m: v + ["Mathlib"] for m, v in sorted(mods.items())[:50]}))
     if decls:
         names = {}
-        for n, v in sorted(decls.items())[:50]:
+        for n, v in sorted(decls.items())[:8]:
             m, kind = mathlib["decls"][n]
             names[n] = v + [f"{m} ({kind})"]
         out.append(finding("warn", "mathlib",
