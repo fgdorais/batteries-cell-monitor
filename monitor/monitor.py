@@ -353,6 +353,9 @@ def load_mathlib(url):
         m = url_module.get(d["docLink"].split("#", 1)[0])
         if m is None or keep(m):
             decls[n] = (m or "?", d.get("kind", "?"))
+    for n in ["Nat.add_comm", "mul_comm", "Batteries.RBNode", "List.foldl_cons"]:  # PROBE
+        print("PROBE", n, decls.get(n), file=sys.stderr)
+    print("PROBE", sorted(url_module.items())[:3], file=sys.stderr)
     if date:
         try:
             date = email.utils.parsedate_to_datetime(date).date().isoformat()
